@@ -1,15 +1,15 @@
 tabla,variable,tipo,descripcion,valores
-estados,id,Entero,Identificador único del estado,1 – 32
-estados,entidad,Texto,Nombre oficial de la entidad federativa,"Aguascalientes, Chiapas..."
-estados,nivel_rezago,Texto,Clasificación por grado promedio 2020,"Alto, Medio, Bajo"
-indicadores_2020,entidad,Texto,Clave foránea a tabla estados,—
-indicadores_2020,total_pob,Entero,Población de 15 años y más,"556,272 – 12,862,124"
-indicadores_2020,pct_analfabeta,Decimal,Porcentaje de población analfabeta,1.42% – 13.69%
-indicadores_2020,grado_promedio,Decimal,Grado promedio de escolaridad 2020,7.78 – 11.48
-historico_grado,entidad,Texto,Clave foránea a tabla estados,—
-historico_grado,anio,Entero,Año censal,"2010, 2015, 2020"
-historico_grado,sexo,Texto,Desagregación por sexo,"Total, Hombres, Mujeres"
-historico_grado,grado,Decimal,Grado promedio de escolaridad,6.28 – 11.67
-historico_abandono,entidad,Texto,Clave foránea a tabla estados,—
-historico_abandono,anio,Entero,Ciclo escolar de referencia,"2000, 2010, 2020, 2023"
-historico_abandono,tasa,Decimal,Tasa de abandono escolar en secundaria (%),-0.9 – 12.0
+estados,id,Entero,id unico del estado,1 - 32
+estados,entidad,Texto,nombre oficial de la entidad federativa,"Aguascalientes, Chiapas..."
+estados,nivel_rezago,Texto,clasificacion segun grado promedio 2020,"Alto, Medio, Bajo"
+indicadores_2020,entidad,Texto,llave foranea a tabla estados,-
+indicadores_2020,total_pob,Entero,poblacion de 15 años y mas,556272 - 12862124
+indicadores_2020,pct_analfabeta,Decimal,porcentaje de poblacion analfabeta,1.42% - 13.69%
+indicadores_2020,grado_promedio,Decimal,grado promedio de escolaridad 2020,7.78 - 11.48
+historico_grado,entidad,Texto,llave foranea a tabla estados,-
+historico_grado,año,Entero,anio censal,"2010, 2015, 2020"
+historico_grado,sexo,Texto,desagregacion por sexo,"Total, Hombres, Mujeres"
+historico_grado,grado,Decimal,grado promedio de escolaridad,6.28 - 11.67
+historico_abandono,entidad,Texto,llave foranea a tabla estados,-
+historico_abandono,año,Entero,ciclo escolar de referencia,"2000, 2010, 2020, 2023"
+historico_abandono,tasa,Decimal,tasa de abandono en secundaria (%),-0.9 - 12.0

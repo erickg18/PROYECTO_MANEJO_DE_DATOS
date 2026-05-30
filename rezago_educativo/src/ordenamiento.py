@@ -1,10 +1,11 @@
 import pandas as pd
 import time
 
-# ─── Algoritmos ───────────────────────────────────────────
+# implementacion de los 3 algoritmos de ordenamiento desde cero
+# trabajamos con listas de tuplas (valor, nombre_estado)
 
-def bubble_sort(lista: list) -> list:
-    """O(n²) — Ordenamiento burbuja."""
+def bubble_sort(lista):
+    # el mas sencillo pero el mas lento, O(n^2)
     lst = lista.copy()
     n = len(lst)
     for i in range(n):
@@ -13,8 +14,9 @@ def bubble_sort(lista: list) -> list:
                 lst[j], lst[j + 1] = lst[j + 1], lst[j]
     return lst
 
-def quick_sort(lista: list) -> list:
-    """O(n log n) promedio — Ordenamiento rápido."""
+
+def quick_sort(lista):
+    # divide por pivote y se llama recursivamente, O(n log n) en promedio
     if len(lista) <= 1:
         return lista
     pivote = lista[len(lista) // 2][0]
@@ -23,65 +25,72 @@ def quick_sort(lista: list) -> list:
     der    = [x for x in lista if x[0] > pivote]
     return quick_sort(izq) + medio + quick_sort(der)
 
-def merge_sort(lista: list) -> list:
-    """O(n log n) — Ordenamiento por mezcla (externo)."""
+
+def merge_sort(lista):
+    # divide a la mitad, ordena cada parte y las fusiona, O(n log n)
     if len(lista) <= 1:
         return lista
-    mid    = len(lista) // 2
-    izq    = merge_sort(lista[:mid])
-    der    = merge_sort(lista[mid:])
+    mid = len(lista) // 2
+    izq = merge_sort(lista[:mid])
+    der = merge_sort(lista[mid:])
     return _merge(izq, der)
 
+
 def _merge(izq, der):
+    # funcion auxiliar del merge sort, fusiona dos listas ordenadas
     resultado = []
     i = j = 0
     while i < len(izq) and j < len(der):
         if izq[i][0] <= der[j][0]:
-            resultado.append(izq[i]); i += 1
+            resultado.append(izq[i])
+            i += 1
         else:
-            resultado.append(der[j]); j += 1
+            resultado.append(der[j])
+            j += 1
     resultado.extend(izq[i:])
     resultado.extend(der[j:])
     return resultado
 
-# ─── Comparación de tiempos ───────────────────────────────
 
 def medir_tiempo(func, lista):
+    # medimos cuanto tarda cada algoritmo en ms
     inicio = time.perf_counter()
-    resultado = func(lista)
+    res = func(lista)
     fin = time.perf_counter()
-    return resultado, round((fin - inicio) * 1000, 4)
+    return res, round((fin - inicio) * 1000, 4)
 
-def comparar_algoritmos(df: pd.DataFrame, columna: str) -> dict:
-    """Ordena los estados por 'columna' con los 3 algoritmos y compara tiempos."""
+
+def comparar_algoritmos(df, columna):
+    # convertimos la columna a lista de tuplas para poder ordenarla
     lista = list(zip(df[columna].tolist(), df['entidad'].tolist()))
 
     _, t_bubble = medir_tiempo(bubble_sort, lista)
-    _, t_quick  = medir_tiempo(quick_sort,  lista)
-    res_merge, t_merge = medir_tiempo(merge_sort, lista)
+    _, t_quick  = medir_tiempo(quick_sort, lista)
+    _, t_merge  = medir_tiempo(merge_sort, lista)
 
-    print(f"\n⏱️  COMPARACIÓN DE TIEMPOS — ordenando por '{columna}'")
-    print("=" * 50)
-    print(f"   Bubble Sort : {t_bubble:.4f} ms")
-    print(f"   Quick Sort  : {t_quick:.4f} ms")
-    print(f"   Merge Sort  : {t_merge:.4f} ms")
+    print(f"\ntiempos de ordenamiento para '{columna}':")
+    print("-" * 40)
+    print(f"  bubble sort : {t_bubble:.4f} ms")
+    print(f"  quick sort  : {t_quick:.4f} ms")
+    print(f"  merge sort  : {t_merge:.4f} ms")
 
-    return {'bubble': t_bubble, 'quick': t_quick, 'merge': t_merge,
-            'resultado': res_merge}
+    return {'bubble': t_bubble, 'quick': t_quick, 'merge': t_merge}
 
-def ranking_estados(df: pd.DataFrame, columna: str,
-                    ascendente: bool = True, top: int = 10) -> pd.DataFrame:
-    """Devuelve el ranking de estados usando merge sort."""
+
+def ranking_estados(df, columna, ascendente=True, top=10):
+    # usamos merge sort para ordenar y mostrar el ranking
     lista = list(zip(df[columna].tolist(), df['entidad'].tolist()))
     ordenada = merge_sort(lista)
+
     if not ascendente:
         ordenada = ordenada[::-1]
 
-    print(f"\n🏆 RANKING por '{columna}' ({'menor → mayor' if ascendente else 'mayor → menor'})")
-    print("=" * 50)
+    direccion = 'menor a mayor' if ascendente else 'mayor a menor'
+    print(f"\nranking por {columna} ({direccion}):")
+    print("-" * 40)
     for i, (valor, estado) in enumerate(ordenada[:top], 1):
         barra = '█' * int(valor * 2) if valor > 0 else ''
-        print(f"   {i:2}. {estado:<25} {valor:.2f}  {barra}")
+        print(f"  {i:2}. {estado:<28} {valor:.2f}  {barra}")
 
     return pd.DataFrame(ordenada, columns=[columna, 'entidad'])
 
@@ -89,18 +98,16 @@ def ranking_estados(df: pd.DataFrame, columna: str,
 if __name__ == "__main__":
     df = pd.read_csv("data/clean/rezago_limpio.csv")
 
-    # 1. Comparar tiempos con grado promedio 2020
-    tiempos = comparar_algoritmos(df, 'grado_2020_total')
+    # comparamos tiempos con dos columnas distintas
+    comparar_algoritmos(df, 'grado_2020_total')
+    comparar_algoritmos(df, 'pct_analfabeta')
 
-    # 2. Comparar tiempos con % analfabetismo
-    tiempos2 = comparar_algoritmos(df, 'pct_analfabeta')
-
-    # 3. Rankings
-    print("\n--- Estados con MENOR grado de escolaridad (más rezago) ---")
+    # Hacemos como unos "rankings" para ver el grado de los estados.  
+    print("\n--- estados con MENOR grado de escolaridad ---")
     ranking_estados(df, 'grado_2020_total', ascendente=True, top=10)
 
-    print("\n--- Estados con MAYOR analfabetismo ---")
+    print("\n--- estados con MAYOR analfabetismo ---")
     ranking_estados(df, 'pct_analfabeta', ascendente=False, top=10)
 
-    print("\n--- Estados con MAYOR abandono escolar 2023 ---")
+    print("\n--- estados con MAYOR abandono escolar 2023 ---")
     ranking_estados(df, 'abandono_sec_2023', ascendente=False, top=10)
