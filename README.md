@@ -1,15 +1,15 @@
-# 📚 Análisis de Rezago Educativo en México
+# Análisis de Rezago Educativo en México
 Datos: INEGI (32 entidades federativas)
 
 ---
 
-## 📋 Descripción general
+## Descripción general
 
 Este proyecto analiza el rezago educativo en México a nivel estatal usando datos provenientes de INEGI y la SEP. Se implementaron desde cero algoritmos de clasificación, ordenamiento y búsqueda sobre un dataset construido a partir de tres fuentes oficiales, y los resultados se almacenaron en una base de datos relacional SQLite con visualizaciones generadas con matplotlib y seaborn.
 
 ---
 
-## 🗂️ Estructura del proyecto
+## Estructura del proyecto
 
 ```
 rezago_educativo/
@@ -40,7 +40,7 @@ rezago_educativo/
 
 ---
 
-## 📦 Instalación
+## Instalación
 
 ### 1. Descargamos el repositorio
 
@@ -184,7 +184,7 @@ Documentamos cada variable del proyecto: nombre, tipo de dato, descripción y ra
 
 ---
 
-## 📊 Principales hallazgos
+## Principales hallazgos
 
 1. **Chiapas, Guerrero y Oaxaca** concentran los peores indicadores en los tres ejes: grado de escolaridad, analfabetismo y abandono escolar.
 2. **La brecha de género** persiste en todos los estados. Chiapas tiene la mayor diferencia: los hombres promedian 0.59 grados más que las mujeres.
@@ -194,7 +194,7 @@ Documentamos cada variable del proyecto: nombre, tipo de dato, descripción y ra
 
 ---
 
-## 🗃️ Diccionario de datos resumido
+## Diccionario de datos resumido
 
 | Variable | Tabla | Tipo | Descripción |
 |---|---|---|---|
