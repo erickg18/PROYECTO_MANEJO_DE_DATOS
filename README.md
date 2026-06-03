@@ -1,5 +1,5 @@
 # Análisis de Rezago Educativo en México
-Datos: INEGI (32 entidades federativas)
+Fuente: INEGI (32 entidades federativas)
 
 ---
 
