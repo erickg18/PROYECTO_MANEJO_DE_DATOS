@@ -1,11 +1,11 @@
 # 📚 Análisis de Rezago Educativo en México
-Datos: INEGI / SEP — 32 entidades federativas  
+Datos: INEGI (32 entidades federativas)
 
 ---
 
 ## 📋 Descripción general
 
-Este proyecto analiza el rezago educativo en México a nivel estatal usando datos reales del INEGI y la SEP. Se implementaron desde cero algoritmos de clasificación, ordenamiento y búsqueda sobre un dataset construido a partir de tres fuentes oficiales, y los resultados se almacenaron en una base de datos relacional SQLite con visualizaciones generadas con matplotlib y seaborn.
+Este proyecto analiza el rezago educativo en México a nivel estatal usando datos provenientes de INEGI y la SEP. Se implementaron desde cero algoritmos de clasificación, ordenamiento y búsqueda sobre un dataset construido a partir de tres fuentes oficiales, y los resultados se almacenaron en una base de datos relacional SQLite con visualizaciones generadas con matplotlib y seaborn.
 
 ---
 
@@ -42,7 +42,7 @@ rezago_educativo/
 
 ## 📦 Instalación
 
-### 1. Clona o descarga el repositorio
+### 1. Descargamos el repositorio
 
 ```bash
 git clone <url-del-repo>
@@ -57,7 +57,7 @@ pip install pandas openpyxl matplotlib seaborn plotly
 
 ### 3. Coloca los archivos fuente
 
-Descarga los datasets del INEGI y colócalos en `data/raw/` con estos nombres exactos:
+Descarga los datasets del INEGI y los colocamos en `data/raw/` con estos nombres:
 
 | Archivo | Fuente |
 |---|---|
@@ -77,7 +77,7 @@ python main.py
 
 ### `src/limpieza.py` — Fuentes de información (Unidad 1.1 y 1.2)
 
-Lee los tres archivos `.xlsx` del INEGI, que tienen encabezados institucionales en las primeras filas y notas al pie al final. Cada función:
+Se leen los tres archivos en formato `.xlsx` descargados de INEGI, que tienen encabezados institucionales en las primeras filas y notas al pie al final. Cada función:
 
 - Salta las filas de encabezado con `skiprows`
 - Elimina filas vacías y notas al pie detectando texto no numérico
@@ -89,9 +89,9 @@ El resultado es `data/clean/rezago_limpio.csv` con **32 entidades y 18 columnas*
 
 ---
 
-### `src/clasificacion.py` — Clasificación de información (Unidad 1)
+### `src/clasificacion.py` — Clasificación de información.
 
-Implementa dos funciones principales:
+Implementamos dos funciones principales:
 
 **`clasificar_columnas(df)`** — Recorre todas las columnas del dataset y las separa en tres categorías según su tipo de dato:
 - Categóricas (`object`): nombre de entidad, nivel de rezago
@@ -107,9 +107,9 @@ Resultado: 3 estados con rezago Alto (Chiapas, Guerrero, Oaxaca), 6 Medio, 23 Ba
 
 ---
 
-### `src/ordenamiento.py` — Algoritmos de ordenamiento (Unidad 2)
+### `src/ordenamiento.py` — Algoritmos de ordenamiento.
 
-Implementa tres algoritmos **desde cero** (sin usar `sort()` de Python) sobre listas de tuplas `(valor, nombre_estado)`:
+Creamos tres algoritmos **desde cero** sobre listas de tuplas `(valor, nombre_estado)`:
 
 | Algoritmo | Complejidad | Descripción |
 |---|---|---|
@@ -121,9 +121,9 @@ La función `comparar_algoritmos()` mide el tiempo de ejecución de los tres sob
 
 ---
 
-### `src/busqueda.py` — Algoritmos de búsqueda (Unidad 3)
+### `src/busqueda.py` — Algoritmos de búsqueda.
 
-Implementa cuatro métodos de búsqueda cubriendo los subtemas 3.1, 3.2, 3.3 y 3.5:
+Implementamos cuatro métodos de búsqueda:
 
 **`busqueda_secuencial`** (3.1) — Recorre fila por fila el DataFrame hasta encontrar el valor exacto. Complejidad O(n).
 
@@ -141,9 +141,9 @@ Comparación de tiempos sobre 1,000 búsquedas: la Hash Table resultó **1,281 v
 
 ---
 
-### `src/database.py` — Base de datos relacional (Unidad 5)
+### `src/database.py` — Base de datos.
 
-Crea una base de datos SQLite (`data/rezago_educativo.db`) con 4 tablas relacionadas:
+Aquí creamos una base de datos SQLite (`data/rezago_educativo.db`) con 4 tablas relacionadas:
 
 ```
 estados ──────────────┬── indicadores_2020
@@ -152,7 +152,7 @@ estados ──────────────┬── indicadores_2020
     └── (PK: entidad)
 ```
 
-Las tablas `historico_grado` e `historico_abandono` están en formato largo (*long format*), lo que permite consultas temporales eficientes con `GROUP BY anio`.
+Las tablas `historico_grado` e `historico_abandono` están en formato largo, lo que permite consultas temporales eficientes con `GROUP BY año`.
 
 Se incluyen 5 consultas SQL de ejemplo:
 1. Conteo de estados por nivel de rezago
@@ -165,7 +165,7 @@ Se incluyen 5 consultas SQL de ejemplo:
 
 ### `visualizaciones/graficas.py` — Visualizaciones
 
-Genera 6 gráficas guardadas en `output/`:
+Posteriormente, se generan 6 gráficas guardadas en `output/`:
 
 | Archivo | Descripción |
 |---|---|
@@ -178,9 +178,9 @@ Genera 6 gráficas guardadas en `output/`:
 
 ---
 
-### `src/diccionario_datos.py` — Diccionario de datos
+### `src/diccionario_datos.py` — Diccionario de datos.
 
-Documenta cada variable del proyecto: nombre, tipo de dato, descripción y rango de valores observados. Se puede imprimir en consola o exportar a `output/diccionario_datos.csv`.
+Documentamos cada variable del proyecto: nombre, tipo de dato, descripción y rango de valores observados. Se puede imprimir en consola o exportar a `output/diccionario_datos.csv`.
 
 ---
 
@@ -210,8 +210,7 @@ Documenta cada variable del proyecto: nombre, tipo de dato, descripción y rango
 
 ---
 
-## 📚 Fuentes
+## Fuentes
 
 - INEGI. *Censo de Población y Vivienda 2020*. https://www.inegi.org.mx
 - INEGI. *Encuesta Intercensal 2015*. https://www.inegi.org.mx
-- SEP. *Estadística e indicadores educativos 2000–2023*. https://www.planeacion.sep.gob.mx
