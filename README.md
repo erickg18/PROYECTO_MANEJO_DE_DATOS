@@ -73,7 +73,7 @@ python main.py
 
 ---
 
-## 🔬 Descripción de cada módulo
+## Descripción de cada módulo
 
 ### `src/limpieza.py` — Fuentes de información (Unidad 1.1 y 1.2)
 
